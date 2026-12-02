@@ -2,11 +2,11 @@
 Summary:        A reverb plugin for LADSPA
 Name:           rev-plugins
 Version:        0.7.1
-Release:        2
+Release:        3
 License:        GPLv2
 Group:          Sound
 Source:         http://www.kokkinizita.net/linuxaudio/downloads/REV-plugins-%{version}.tar.bz2
-URL:            https://www.kokkinizita.net/linuxaudio
+URL:            https://kokkinizita.linuxaudio.org/linuxaudio/index.html
 Requires:       ladspa
 
 BuildRequires:	make
