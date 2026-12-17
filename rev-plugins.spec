@@ -3,7 +3,7 @@ Summary:        A reverb plugin for LADSPA
 Name:           rev-plugins
 Version:        0.7.1
 Release:        3
-License:        GPLv2
+License:        GPL-2.0-or-later
 Group:          Sound
 Source:         http://www.kokkinizita.net/linuxaudio/downloads/REV-plugins-%{version}.tar.bz2
 URL:            https://kokkinizita.linuxaudio.org/linuxaudio/index.html
@@ -19,6 +19,9 @@ operation, and some code to prevent FP denormalisation.
 %setup -q -n REV-plugins-%{version}
 perl -p -i -e 's/\-O2/\$\(RPM_OPT_FLAGS\)/g' Makefile
 perl -p -i -e 's/\/usr\/lib\/ladspa/\$\(DESTDIR\)\/usr\/%_lib\/ladspa/g' Makefile
+# The shared-library link is hardcoded to g++. Cooker optflags include LTO,
+# and clang bitcode is not a GCC object.
+sed -i 's|^	g++ |	$(CXX) |' Makefile
 
 %build
 %make
